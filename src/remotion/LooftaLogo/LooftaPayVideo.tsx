@@ -91,8 +91,8 @@ export const LooftaPayVideo: React.FC = () => {
         />
 
         {/* Checkmark with Spark Animation before logo */}
-        <TransitionSeries.Sequence durationInFrames={60}>
-          <CheckmarkSpark startFrame={0} durationInFrames={60} />
+        <TransitionSeries.Sequence durationInFrames={45}>
+          <CheckmarkSpark startFrame={0} durationInFrames={45} />
         </TransitionSeries.Sequence>
 
         {/* Transition from checkmark to logo */}

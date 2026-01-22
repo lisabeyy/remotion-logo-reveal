@@ -31,7 +31,7 @@ const generateStarPositions = () => {
     stars.push({
       x,
       y,
-      delay: i * 1.5,
+      delay: i * 0.5, // Faster stagger
       size: 6 + Math.random() * 4, // Small stars: 6-10px
     });
   }
@@ -41,7 +41,7 @@ const generateStarPositions = () => {
 
 export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
   startFrame = 0,
-  durationInFrames = 90,
+  durationInFrames = 45,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -49,33 +49,33 @@ export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
 
   const starPositions = useMemo(() => generateStarPositions(), []);
 
-  // Circle morphs into checkmark circle
+  // Circle morphs into checkmark circle - faster and snappier
   const circleMorph = spring({
     fps,
     frame: relativeFrame,
     config: {
-      damping: 100,
-      stiffness: 150,
+      damping: 50,
+      stiffness: 300,
     },
-    durationInFrames: 25,
+    durationInFrames: 12,
   });
 
-  // Checkmark appears from morphing - start right after circle starts
+  // Checkmark appears from morphing - start right after circle starts, faster
   const checkmarkMorph = spring({
     fps,
-    frame: Math.max(0, relativeFrame - 10),
+    frame: Math.max(0, relativeFrame - 5),
     config: {
-      damping: 100,
-      stiffness: 200,
+      damping: 50,
+      stiffness: 400,
     },
-    durationInFrames: 20,
+    durationInFrames: 10,
   });
 
 
 
   const sparkOpacity = interpolate(
     relativeFrame,
-    [50, durationInFrames],
+    [30, durationInFrames],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -112,6 +112,8 @@ export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
         style={{
           transform: `scale(${interpolate(circleMorph, [0, 1], [0.5, 1])})`,
           transformOrigin: "center",
+          shapeRendering: "geometricPrecision",
+          textRendering: "geometricPrecision",
         }}
       >
         {/* Central circle that morphs */}
@@ -145,6 +147,7 @@ export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
           )}
           style={{
             filter: "drop-shadow(0 0 5px rgba(0,0,0,0.6))",
+            shapeRendering: "geometricPrecision",
           }}
         />
 
@@ -152,12 +155,12 @@ export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
         {starPositions.map((star, i) => {
           const starProgress = spring({
             fps,
-            frame: Math.max(0, relativeFrame - 25 - star.delay),
+            frame: Math.max(0, relativeFrame - 10 - star.delay),
             config: {
-              damping: 100,
-              stiffness: 150,
+              damping: 40,
+              stiffness: 350,
             },
-            durationInFrames: 20,
+            durationInFrames: 8,
           });
 
           const scale = interpolate(
@@ -208,6 +211,9 @@ export const CheckmarkSpark: React.FC<CheckmarkSparkProps> = ({
                 fill={ORANGE}
                 stroke={ORANGE}
                 strokeWidth={0.5}
+                style={{
+                  shapeRendering: "geometricPrecision",
+                }}
               />
             </g>
           );

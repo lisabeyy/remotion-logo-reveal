@@ -5,4 +5,9 @@
 
 import { Config } from "@remotion/cli/config";
 
-Config.setVideoImageFormat("jpeg");
+// Use PNG for better quality (especially for text, sharp edges, and SVG)
+Config.setVideoImageFormat("png");
+// Set JPEG quality to maximum (for fallback)
+Config.setJpegQuality(100);
+// Use better pixel format for quality
+Config.setPixelFormat("yuv444p");

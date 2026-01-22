@@ -3,7 +3,7 @@
 import { Player } from "@remotion/player";
 import type { NextPage } from "next";
 import React from "react";
-import { LooftaPayVideo } from "../remotion/MyComp/LooftaPayVideo";
+import { LooftaPayVideo } from "../remotion/LooftaLogo/LooftaPayVideo";
 import { Spacing } from "../components/Spacing";
 
 const container: React.CSSProperties = {
@@ -31,7 +31,7 @@ const Home: NextPage = () => {
         <div className="cinematics" style={outer}>
           <Player
             component={LooftaPayVideo}
-            durationInFrames={910}
+            durationInFrames={470}
             fps={30}
             compositionHeight={720}
             compositionWidth={1280}

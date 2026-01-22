@@ -4,6 +4,7 @@ import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { LooftaLogo } from "./LooftaLogo";
 import { AnimatedText } from "./AnimatedText";
+import { CheckmarkSpark } from "./CheckmarkSpark";
 
 // Colors
 const ORANGE = "#FF4A26";
@@ -35,7 +36,7 @@ export const LooftaPayVideo: React.FC = () => {
             {/* Anyone - appears after PAY */}
             <Sequence from={40} durationInFrames={50}>
               <AnimatedText
-                text="Anyone"
+                text="anyone"
                 color={ORANGE}
                 fontSize={100}
                 fontWeight={700}
@@ -83,14 +84,25 @@ export const LooftaPayVideo: React.FC = () => {
           </AbsoluteFill>
         </TransitionSeries.Sequence>
 
-        {/* Up-to-down transition for logo */}
+        {/* Up-to-down transition for checkmark animation */}
         <TransitionSeries.Transition
           presentation={slide({ direction: "from-top" })}
           timing={linearTiming({ durationInFrames: 10 })}
         />
 
+        {/* Checkmark with Spark Animation before logo */}
+        <TransitionSeries.Sequence durationInFrames={60}>
+          <CheckmarkSpark startFrame={0} durationInFrames={60} />
+        </TransitionSeries.Sequence>
+
+        {/* Transition from checkmark to logo */}
+        <TransitionSeries.Transition
+          presentation={slide({ direction: "from-bottom" })}
+          timing={linearTiming({ durationInFrames: 10 })}
+        />
+
         {/* Logo reveal - white background */}
-        <TransitionSeries.Sequence durationInFrames={150}>
+        <TransitionSeries.Sequence durationInFrames={100}>
           <AbsoluteFill
             style={{
               backgroundColor: WHITE,
@@ -98,7 +110,7 @@ export const LooftaPayVideo: React.FC = () => {
               alignItems: "center",
             }}
           >
-            <LooftaLogo startFrame={0} durationInFrames={50} />
+            <LooftaLogo startFrame={0} durationInFrames={100} />
           </AbsoluteFill>
         </TransitionSeries.Sequence>
       </TransitionSeries>

@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { Main } from "./MyComp/Main";
+import { Main } from "./LooftaLogo/Main";
 import {
   COMP_NAME,
   defaultMyCompProps,
@@ -8,8 +8,8 @@ import {
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
 } from "../types/constants";
-import { NextLogo } from "./MyComp/NextLogo";
-import { LooftaPayVideo } from "./MyComp/LooftaPayVideo";
+import { NextLogo } from "./LooftaLogo/NextLogo";
+import { LooftaPayVideo } from "./LooftaLogo/LooftaPayVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -37,7 +37,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="LooftaPayVideo"
         component={LooftaPayVideo}
-        durationInFrames={910}
+        durationInFrames={470}
         fps={30}
         width={1280}
         height={720}
